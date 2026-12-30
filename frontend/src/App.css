@@ -1,0 +1,925 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f5eee8;
+  background: #0b0809;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  --gold: #d6b477;
+  --gold-light: #f1d8a5;
+  --burgundy: #571c2b;
+  --muted: #a99da0;
+  --border: rgba(214, 180, 119, 0.19);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0b0809; color: #f5eee8; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+main { overflow: hidden; }
+
+.navbar {
+  position: fixed; z-index: 100; top: 0; width: 100%; height: 82px;
+  padding: 0 8%; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(11, 8, 9, 0.91); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; letter-spacing: 2px; }
+.brand span, .hero-content h1 span, .section-heading span, .about-content h2 span, .contact-section h2 span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 29px; }
+.nav-links a { color: #c5b9b9; font-size: 12px; letter-spacing: 1px; transition: color .3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-contact { display: flex; gap: 8px; align-items: center; color: var(--gold); font-size: 11px; letter-spacing: 1.5px; }
+.menu-toggle { display: none; background: none; color: var(--gold); border: none; }
+
+.hero-section {
+  position: relative; min-height: 790px; padding: 150px 10% 100px;
+  display: flex; align-items: center; justify-content: space-between; gap: 50px;
+}
+.hero-glow {
+  position: absolute; width: 650px; height: 650px; top: 80px; right: -180px;
+  background: radial-gradient(circle, rgba(105, 28, 48, .23), transparent 68%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 650px; }
+.eyebrow, .section-label, .project-category { color: var(--gold); font-size: 11px; letter-spacing: 3px; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.hero-content h1 {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(55px, 6.5vw, 88px);
+  line-height: .99; font-weight: 500; letter-spacing: -2px;
+}
+.hero-content h2 { margin-top: 25px; font-size: 18px; font-weight: 400; letter-spacing: 1px; }
+.hero-content h2 span { color: var(--gold); padding: 0 7px; }
+.hero-description { max-width: 460px; margin-top: 25px; color: var(--muted); line-height: 1.9; font-size: 14px; }
+.hero-actions { display: flex; gap: 15px; margin-top: 35px; flex-wrap: wrap; }
+.gold-button, .outline-button {
+  min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center;
+  justify-content: center; gap: 12px; font-size: 10px; letter-spacing: 1.5px;
+  font-weight: 700; transition: .3s;
+}
+.gold-button { background: linear-gradient(120deg, #b48b50, #ead19c); color: #1a1110; }
+.gold-button:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(214, 180, 119, .2); }
+.outline-button { border: 1px solid var(--border); color: var(--gold); }
+.outline-button:hover { border-color: var(--gold); background: rgba(214, 180, 119, .07); }
+.hero-socials { display: flex; gap: 22px; margin-top: 42px; }
+.hero-socials a { color: #a99da0; transition: .3s; }
+.hero-socials a:hover { color: var(--gold); transform: translateY(-3px); }
+.hero-visual { position: relative; z-index: 2; text-align: center; }
+.arch-outer {
+  width: 350px; height: 450px; padding: 12px;
+  border: 1px solid rgba(214, 180, 119, .6); border-radius: 180px 180px 8px 8px;
+  box-shadow: 0 0 55px rgba(100, 29, 49, .22);
+}
+.arch-inner {
+  width: 100%; height: 100%; border: 1px solid var(--border);
+  border-radius: 170px 170px 4px 4px;
+  background: linear-gradient(145deg, #35141e, #130d10 65%, #2a131b);
+  display: grid; place-items: center; overflow: hidden;
+}
+.hero-portrait {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+  border-radius: 170px 170px 4px 4px; display: block;
+  animation: portraitFloat 5s ease-in-out infinite;
+}
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.portrait-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; color: rgba(214, 180, 119, .7); }
+.portrait-placeholder span { font-family: 'Cormorant Garamond', serif; font-size: 95px; }
+.portrait-placeholder small { font-size: 9px; letter-spacing: 3px; }
+.visual-caption { margin-top: 20px; color: var(--gold); font-size: 9px; letter-spacing: 3px; }
+.scroll-indicator {
+  position: absolute; bottom: 35px; left: 10%; display: flex; align-items: center;
+  gap: 10px; font-size: 9px; letter-spacing: 2px; color: var(--muted);
+}
+.scroll-indicator svg { color: var(--gold); }
+
+.section { padding: 110px 12%; border-top: 1px solid rgba(214, 180, 119, .1); }
+.section-label { margin-bottom: 28px; }
+.about-section {
+  display: grid; grid-template-columns: .7fr 1.3fr; gap: 65px;
+  background: linear-gradient(110deg, #100b0e, #120b0e);
+}
+.about-content h2, .section-heading, .contact-section h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500;
+  font-size: clamp(38px, 4.4vw, 58px); line-height: 1.15;
+}
+.about-content p, .resume-section > p, .contact-section > p {
+  color: var(--muted); line-height: 2; font-size: 14px; margin-top: 22px;
+}
+.text-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; color: var(--gold); font-size: 10px; letter-spacing: 2px; }
+.skills-section, .projects-section, .journey-section { background: #0b0809; }
+.section-heading { margin-bottom: 55px; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.skill-card, .journey-card {
+  padding: 35px; border: 1px solid var(--border);
+  background: linear-gradient(140deg, rgba(77, 25, 40, .18), rgba(18, 12, 14, .5));
+  transition: .35s;
+}
+.skill-card:hover, .journey-card:hover { border-color: rgba(214, 180, 119, .65); transform: translateY(-5px); }
+.skill-card svg, .journey-card svg { color: var(--gold); margin-bottom: 25px; }
+.skill-card h3, .journey-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; }
+.skill-card p, .journey-card p, .journey-card small { color: var(--muted); font-size: 12px; line-height: 2; margin-top: 12px; }
+.projects-list { border-top: 1px solid var(--border); }
+.project-card {
+  display: grid; grid-template-columns: 60px 1fr 35px; gap: 20px; align-items: start;
+  padding: 40px 15px; border-bottom: 1px solid var(--border); transition: background .3s;
+}
+.project-card:hover { background: rgba(88, 28, 43, .12); }
+.project-number { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 25px; }
+.project-category { font-size: 9px; }
+.project-info h3 { max-width: 720px; font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 500; margin-top: 12px; }
+.project-info p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-top: 12px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.project-tags span { padding: 7px 11px; border: 1px solid var(--border); color: #c8b8ad; font-size: 10px; }
+.project-arrow { color: var(--gold); }
+.journey-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.journey-card > span { display: block; color: var(--gold); font-size: 10px; letter-spacing: 2px; margin-bottom: 15px; }
+.resume-section { background: linear-gradient(120deg, #1d0e13, #0c090a); }
+.resume-section .gold-button, .resume-section .outline-button { margin-top: 30px; margin-right: 12px; }
+.contact-section { text-align: center; background: radial-gradient(ellipse at center, #2b111b 0%, #0b0809 65%); }
+.contact-section h2 { font-size: clamp(42px, 5vw, 68px); }
+.contact-section > p { max-width: 500px; margin: 20px auto 30px; }
+
+.contact-layout {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.8fr);
+  gap: 48px; align-items: start; width: 100%; margin-top: 42px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 20px; width: 100%; text-align: left; }
+.contact-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.contact-form label { display: flex; flex-direction: column; gap: 9px; color: #d6b477; font-size: 0.82rem; letter-spacing: 0.04em; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 15px 16px; border: 1px solid rgba(214, 180, 119, 0.28);
+  border-radius: 4px; outline: none; background: rgba(255, 255, 255, 0.035);
+  color: #fff; font: inherit; transition: border-color 0.25s ease, background 0.25s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: #d6b477; background: rgba(255, 255, 255, 0.06); }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #a99da0; }
+.contact-form textarea { min-height: 150px; resize: vertical; }
+.contact-submit { align-self: flex-start; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin: 0 !important; }
+.contact-submit:disabled { opacity: 0.65; cursor: wait; }
+.contact-form-status { margin: 0; font-size: 0.92rem; line-height: 1.6; }
+.contact-form-status.success { color: #9ed6a8; }
+.contact-form-status.error { color: #ff9b9b; }
+.contact-details {
+  display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  text-align: left; margin-top: 0; color: var(--muted); font-size: 12px;
+}
+.contact-details-label { color: #d6b477; font-size: 0.78rem; letter-spacing: 0.12em; }
+.contact-details a:hover { color: var(--gold); }
+
+footer {
+  padding: 35px 8%; display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; border-top: 1px solid var(--border);
+}
+footer p, footer > a:last-child { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+footer > a:last-child:hover { color: var(--gold); }
+
+@media (max-width: 1000px) {
+  .navbar { padding: 0 5%; }
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 10px; }
+  .hero-section { padding-left: 7%; padding-right: 7%; }
+  .arch-outer { width: 290px; height: 390px; }
+  .section { padding: 90px 8%; }
+}
+@media (max-width: 760px) {
+  .navbar { height: 70px; }
+  .nav-contact { display: none; }
+  .menu-toggle { display: block; cursor: pointer; }
+  .nav-links {
+    display: none; position: absolute; top: 70px; left: 0; width: 100%;
+    padding: 25px; background: #120c0f; flex-direction: column; align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 12px; padding: 8px; }
+  .hero-section { min-height: auto; padding: 130px 7% 100px; flex-direction: column; align-items: flex-start; }
+  .hero-content h1 { font-size: 58px; }
+  .hero-visual { align-self: center; margin-top: 45px; }
+  .arch-outer { width: 280px; height: 350px; }
+  .scroll-indicator { left: 7%; bottom: 30px; }
+  .about-section { grid-template-columns: 1fr; gap: 10px; }
+  .skills-grid, .journey-grid { grid-template-columns: 1fr; }
+  .project-card { grid-template-columns: 35px 1fr 20px; gap: 10px; padding: 30px 0; }
+  .project-info h3 { font-size: 24px; }
+  .section { padding: 75px 7%; }
+  .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+  .contact-form-row { grid-template-columns: 1fr; }
+  .contact-details { flex-direction: column; gap: 15px; }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+
+/* =========================================================
+   PORTFOLIO MOTION SUITE — EXISTING ANIMATIONS PRESERVED
+========================================================= */
+
+/* Animation 02 — Luxury ambient gold */
+.hero-glow { animation: ambientGlow 8s ease-in-out infinite alternate; }
+.eyebrow span { animation: goldenPulse 2.4s ease-in-out infinite; }
+.arch-outer { animation: frameGlow 5s ease-in-out infinite alternate; }
+.gold-button::before {
+  content: ""; position: absolute; inset: 0 auto 0 -120%; width: 70%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.32), transparent);
+  transform: skewX(-20deg); transition: left .7s ease; pointer-events: none;
+}
+.gold-button:hover::before { left: 150%; }
+.scroll-indicator svg { animation: scrollBounce 1.8s ease-in-out infinite; }
+.skill-card:hover, .journey-card:hover {
+  box-shadow: 0 14px 35px rgba(201,164,92,.09);
+}
+@keyframes ambientGlow { from { opacity:.55; transform:scale(.96); } to { opacity:1; transform:scale(1.06); } }
+@keyframes goldenPulse { 0%,100% { box-shadow:0 0 8px var(--gold); } 50% { box-shadow:0 0 19px var(--gold),0 0 30px rgba(214,180,119,.3); } }
+@keyframes frameGlow { from { box-shadow:0 0 35px rgba(100,29,49,.18); } to { box-shadow:0 0 58px rgba(214,180,119,.13),0 0 80px rgba(100,29,49,.18); } }
+@keyframes scrollBounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+
+/* Animation 03 — Scroll reveal */
+.section-reveal {
+  opacity:0; transform:translateY(35px); filter:blur(4px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .8s ease;
+}
+.section-reveal.section-visible { opacity:1; transform:translateY(0); filter:blur(0); }
+
+/* Animation 04 — Project depth */
+.project-card { perspective:1000px; transform-style:preserve-3d; transition:transform .45s ease,border-color .4s ease,box-shadow .4s ease,background .3s ease; }
+.project-card:hover { transform:perspective(1000px) rotateX(1deg) translateY(-5px); box-shadow:0 18px 40px rgba(201,164,92,.08); }
+.project-card:hover .project-arrow { transform:translate(4px,-4px); }
+.project-arrow { transition:transform .35s ease; }
+
+/* Animation 05 — Navbar polish */
+.navbar { transition:background .4s ease,border-color .4s ease,box-shadow .4s ease; }
+.nav-links a { position:relative; }
+.nav-links a::after {
+  content:""; position:absolute; left:0; bottom:-8px; width:0; height:1px;
+  background:var(--gold); transition:width .35s ease;
+}
+.nav-links a:hover::after { width:100%; }
+.nav-contact:hover { text-shadow:0 0 14px rgba(214,180,119,.45); }
+.brand { transition:transform .35s ease; }
+.brand:hover { transform:scale(1.04); }
+.menu-toggle { transition:transform .3s ease; }
+.menu-toggle:hover { transform:rotate(8deg); }
+
+/* Animation 06 — Cursor ambience */
+:root { --mouse-x:50vw; --mouse-y:35vh; }
+body::after {
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(360px circle at var(--mouse-x) var(--mouse-y),rgba(214,180,119,.045),transparent 70%);
+}
+
+/* Animation 07 — Contact interactions */
+.contact-form input,.contact-form textarea {
+  transition:border-color .3s ease,background .3s ease,box-shadow .3s ease,transform .3s ease;
+}
+.contact-form input:focus,.contact-form textarea:focus {
+  box-shadow:0 0 0 3px rgba(214,180,119,.07),0 0 22px rgba(214,180,119,.08);
+}
+.contact-submit:hover { transform:translateY(-3px); }
+.contact-form-status { animation:statusReveal .45s ease both; }
+@keyframes statusReveal { from {opacity:0;transform:translateY(8px);} to {opacity:1;transform:translateY(0);} }
+.contact-details a { transition:color .3s ease,transform .3s ease; }
+.contact-details a:hover { transform:translateX(4px); }
+
+/* Animation 08 — Cinematic loader */
+.page-loader {
+  position:fixed; inset:0; z-index:100000; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:22px; background:#0b0809;
+}
+.loader-mark { font-family:'Cormorant Garamond',serif; font-size:76px; color:#f5eee8; letter-spacing:3px; }
+.loader-mark span { color:var(--gold); }
+.loader-line { width:170px; height:1px; overflow:hidden; background:rgba(214,180,119,.2); }
+.loader-line-fill { width:100%; height:100%; transform-origin:left; background:linear-gradient(90deg,#9d7137,#f1d8a5,#c99c52); }
+.page-loader p { color:var(--gold); font-size:9px; letter-spacing:3px; }
+
+/* Animation 09 — Scroll progress */
+.scroll-progress-track { position:fixed; top:0; left:0; width:100%; height:3px; z-index:100001; background:rgba(201,164,92,.08); pointer-events:none; }
+.scroll-progress-fill { width:100%; height:100%; transform-origin:left center; background:linear-gradient(90deg,#8f6b32,#f5dfaa,#c9a45c); box-shadow:0 0 10px rgba(201,164,92,.55); }
+
+/* Animation 10 — Section polish */
+.section { position:relative; isolation:isolate; }
+.section::before {
+  content:""; position:absolute; top:0; left:50%; width:min(75%,850px); height:1px;
+  transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(201,164,92,.32),transparent);
+  opacity:0; transition:opacity 1s ease; pointer-events:none;
+}
+.section.section-visible::before { opacity:1; }
+.section-heading span,.about-content h2 span { transition:text-shadow .5s ease; }
+.section-heading:hover span,.about-content h2:hover span { text-shadow:0 0 18px rgba(201,164,92,.25); }
+
+/* Animation 11 — Button interaction */
+.gold-button,.outline-button,.nav-contact {
+  position:relative; overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;
+}
+.gold-button:hover,.nav-contact:hover { transform:translateY(-4px) scale(1.025); box-shadow:0 10px 28px rgba(201,164,92,.22),0 0 18px rgba(201,164,92,.12); }
+.outline-button:hover { transform:translateY(-4px) scale(1.025); border-color:#d8b875; box-shadow:0 8px 24px rgba(201,164,92,.13); }
+.gold-button:active,.outline-button:active,.nav-contact:active { transform:translateY(-1px) scale(.98); }
+
+/* Animation 12 — Portrait lighting */
+.hero-visual { perspective:1000px; }
+.arch-inner { position:relative; overflow:hidden; }
+.hero-portrait { transition:transform .8s cubic-bezier(.22,1,.36,1),filter .8s ease; }
+.arch-inner:hover .hero-portrait { transform:scale(1.045); filter:brightness(1.08) contrast(1.04); }
+.arch-outer { transition:box-shadow .6s ease,border-color .6s ease; }
+.arch-outer:hover { box-shadow:0 0 35px rgba(201,164,92,.2),0 0 75px rgba(201,164,92,.08); }
+
+/* Animation 13 — Gold shimmer */
+.section-heading span,.about-content h2 span {
+  background:linear-gradient(110deg,#b08b4a 20%,#f8e7b5 40%,#c9a45c 60%,#b08b4a 80%);
+  background-size:250% auto; background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  animation:goldTextShimmer 5s linear infinite;
+}
+@keyframes goldTextShimmer { to { background-position:250% center; } }
+
+/* Animation 14 — Footer reveal */
+footer { position:relative; overflow:hidden; transition:box-shadow .6s ease; }
+footer::before {
+  content:""; position:absolute; top:0; left:-100%; width:100%; height:1px;
+  background:linear-gradient(90deg,transparent,#c9a45c,#f5dfaa,transparent); transition:left 1.2s ease;
+}
+footer:hover::before { left:100%; }
+footer .brand { transition:transform .4s ease; }
+footer .brand:hover { transform:translateY(-3px); }
+footer a:last-child { transition:color .35s ease,letter-spacing .35s ease; }
+footer a:last-child:hover { color:#e3c27f; letter-spacing:2px; }
+
+/* Animation 15 — Micro interactions */
+.project-tags span,.journey-card small {
+  transition:color .35s ease,border-color .35s ease,transform .35s ease,background .35s ease;
+}
+.project-tags span:hover { color:#f5dfaa; border-color:#c9a45c; background:rgba(201,164,92,.1); transform:translateY(-3px); }
+.journey-card:hover small { color:#d8b875; }
+.hero-socials a { transition:transform .35s ease,color .35s ease,box-shadow .35s ease; }
+.hero-socials a:hover { transform:translateY(-5px) rotate(5deg); color:#f5dfaa; box-shadow:0 5px 18px rgba(201,164,92,.2); }
+.text-link { transition:gap .35s ease,color .35s ease; }
+.text-link:hover { gap:12px; color:#f5dfaa; }
+
+
+
+/* =========================================================
+   EXACT USER-UPLOADED NEURAL IMAGE — SUBTLE BACKGROUND MOTION
+   No extra network, no particles, no spark overlay.
+========================================================= */
+
+html {
+  min-height: 100%;
+  background: #080607;
+}
+
+body {
+  min-height: 100%;
+  background: transparent !important;
+  color: #f5eee8;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: transparent !important;
+}
+
+/* Original uploaded image remains unchanged; only a gentle floating motion is applied. */
+.neural-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #080607;
+}
+
+.neural-artwork {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  user-select: none;
+  will-change: transform;
+  animation: neuralImageDrift 16s ease-in-out infinite;
+}
+
+/* No zoom, filters, overlays, particles, or artwork edits — just a slow float. */
+@keyframes neuralImageDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-0.65%, 0.42%, 0); }
+  50% { transform: translate3d(0.45%, -0.58%, 0); }
+  75% { transform: translate3d(0.65%, 0.30%, 0); }
+}
+
+/* Content remains above the image. */
+.navbar,
+.hero-section,
+.section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 8, 9, 0.72);
+}
+.hero-section { background: transparent; }
+
+.about-section {
+  background: linear-gradient(
+    110deg,
+    rgba(16, 11, 14, 0.24),
+    rgba(18, 11, 14, 0.20)
+  );
+}
+
+.skills-section,
+.projects-section,
+.journey-section {
+  background: rgba(11, 8, 9, 0.20);
+}
+
+.resume-section {
+  background: linear-gradient(
+    120deg,
+    rgba(29, 14, 19, 0.28),
+    rgba(12, 9, 10, 0.24)
+  );
+}
+
+.contact-section {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(43, 17, 27, 0.30) 0%,
+    rgba(11, 8, 9, 0.22) 65%
+  );
+}
+
+footer { background: rgba(11, 8, 9, 0.68); }
+
+.skill-card,
+.journey-card {
+  background: linear-gradient(
+    140deg,
+    rgba(45, 20, 29, 0.72),
+    rgba(13, 9, 11, 0.72)
+  );
+  backdrop-filter: blur(2px);
+}
+
+.project-card:hover { background: rgba(88, 28, 43, 0.18); }
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(15, 10, 12, 0.72);
+}
+
+@media (max-width: 760px) {
+  .neural-artwork { animation-duration: 18s; }
+
+  .about-section { background: rgba(16, 11, 14, 0.30); }
+
+  .skills-section,
+  .projects-section,
+  .journey-section {
+    background: rgba(11, 8, 9, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-artwork { animation: none !important; }
+}
+
+
+/* FINAL BACKGROUND VISIBILITY FIX: artwork is embedded in App.jsx, so no public-path/404 issue. */
+html, body, #root { background-color: transparent !important; }
+main { background: transparent !important; }
+.neural-background { z-index: 0 !important; }
+.neural-artwork { opacity: 1 !important; filter: none !important; }
+.hero-section { background: transparent !important; }
+
+
+/* Animation 16 — Skills cards stagger reveal (IntersectionObserver-driven) */
+.skills-grid.section-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.skills-grid .skill-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.skills-grid.section-visible .skill-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-grid.section-visible .skill-card:nth-child(1) { transition-delay: 80ms; }
+.skills-grid.section-visible .skill-card:nth-child(2) { transition-delay: 240ms; }
+.skills-grid.section-visible .skill-card:nth-child(3) { transition-delay: 400ms; }
+.skills-grid.section-visible .skill-card:nth-child(4) { transition-delay: 560ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-grid .skill-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+
+/* Animation 17 — Premium Project Card Spotlight */
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(214, 180, 119, 0.17) 0%,
+    rgba(100, 29, 49, 0.10) 38%,
+    transparent 72%
+  );
+  transition: opacity 550ms ease;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  border-bottom-color: rgba(214, 180, 119, 0.48);
+  box-shadow: 0 18px 46px rgba(201, 164, 92, 0.12);
+}
+
+.project-card:hover .project-info h3 {
+  color: #f5dfaa;
+  transition: color 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card::before { transition: none; }
+}
+
+
+
+/* Animation 18 — Premium Project Number & Journey Timeline Motion */
+.project-number {
+  display: inline-block;
+  transform-origin: left center;
+  transition: color 420ms ease, transform 520ms cubic-bezier(.2, .8, .2, 1),
+    text-shadow 420ms ease;
+}
+
+.project-card:hover .project-number {
+  color: #f4dca6;
+  transform: translateX(5px) scale(1.12);
+  text-shadow: 0 0 18px rgba(214, 180, 119, 0.28);
+}
+
+.journey-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.journey-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, #f0d49a, rgba(157, 113, 55, 0.12));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+.journey-card:hover::after,
+.journey-card:focus-within::after {
+  transform: scaleY(1);
+}
+
+.journey-card > span {
+  transition: color 400ms ease, letter-spacing 400ms ease, transform 400ms ease;
+}
+
+.journey-card:hover > span {
+  color: #f0d49a;
+  letter-spacing: 2.8px;
+  transform: translateX(4px);
+}
+
+.journey-card > svg {
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1),
+    filter 450ms ease;
+}
+
+.journey-card:hover > svg {
+  transform: translateY(-4px) scale(1.08);
+  filter: drop-shadow(0 0 9px rgba(214, 180, 119, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-number,
+  .journey-card::after,
+  .journey-card > span,
+  .journey-card > svg {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   Animation 19 — Premium Section Transition Effects
+   Uses the existing IntersectionObserver reveal classes.
+   No layout, content, or background artwork changes.
+========================================================= */
+
+.section-heading.section-reveal.section-visible span,
+.about-content h2.section-reveal.section-visible span {
+  animation: sectionTitleArrival 900ms cubic-bezier(.22, 1, .36, 1) both,
+    goldTextShimmer 5s linear 900ms infinite;
+}
+
+@keyframes sectionTitleArrival {
+  0% {
+    text-shadow: 0 0 0 rgba(214, 180, 119, 0);
+    filter: blur(3px);
+  }
+  55% {
+    text-shadow: 0 0 22px rgba(214, 180, 119, .24);
+    filter: blur(0);
+  }
+  100% {
+    text-shadow: 0 0 8px rgba(214, 180, 119, .08);
+    filter: blur(0);
+  }
+}
+
+/* A fine champagne divider sweeps in as each observed section heading appears. */
+.section-heading.section-reveal,
+.about-content h2.section-reveal {
+  position: relative;
+}
+
+.section-heading.section-reveal::after,
+.about-content h2.section-reveal::after {
+  content: "";
+  display: block;
+  width: min(150px, 38%);
+  height: 1px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, .75), rgba(201, 164, 92, 0));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 850ms cubic-bezier(.22, 1, .36, 1), opacity 600ms ease;
+}
+
+.section-heading.section-reveal.section-visible::after,
+.about-content h2.section-reveal.section-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading.section-reveal.section-visible span,
+  .about-content h2.section-reveal.section-visible span {
+    animation: none !important;
+  }
+  .section-heading.section-reveal::after,
+  .about-content h2.section-reveal::after {
+    transition: none !important;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   FINAL PORTFOLIO POLISH — Animations 20–35
+   Consolidated finishing pass: interaction, accessibility,
+   responsive behavior, performance and visual consistency.
+   Neural artwork, page structure and content are untouched.
+========================================================= */
+
+/* 20 — Refined magnetic-feel CTA interaction (CSS-only, no cursor tracking). */
+.gold-button,
+.outline-button,
+.nav-contact,
+.contact-submit {
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.gold-button:hover,
+.outline-button:hover,
+.nav-contact:hover,
+.contact-submit:hover {
+  filter: brightness(1.06);
+}
+.gold-button:active,
+.outline-button:active,
+.nav-contact:active,
+.contact-submit:active {
+  filter: brightness(.96);
+  transition-duration: 120ms;
+}
+
+/* 21 — Consistent keyboard focus visibility. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid rgba(240, 212, 154, .9);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* 22 — Comfortable anchor landing beneath the fixed navigation. */
+html { scroll-padding-top: 92px; }
+.section[id] { scroll-margin-top: 92px; }
+
+/* 23 — Premium text selection. */
+::selection {
+  color: #120c0e;
+  background: #e4c58b;
+}
+
+/* 24 — Unified card interaction and clear pointer affordance. */
+.skill-card,
+.project-card,
+.journey-card {
+  -webkit-tap-highlight-color: transparent;
+}
+.skill-card,
+.journey-card {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1),
+    border-color 420ms ease,
+    box-shadow 420ms ease,
+    background-color 420ms ease;
+}
+
+/* 25 — Project tag polish without changing tag layout. */
+.project-tags span {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* 26 — Image rendering stability. */
+.hero-portrait,
+.neural-artwork {
+  backface-visibility: hidden;
+}
+.hero-portrait {
+  display: block;
+  max-width: 100%;
+}
+
+/* 27 — Contact form feedback and readable placeholder contrast. */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(220, 207, 196, .48);
+  opacity: 1;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(214, 180, 119, .78);
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 1px solid rgba(240, 212, 154, .72);
+  outline-offset: 2px;
+}
+
+/* 28 — Navigation and section transitions stay smooth on touch devices. */
+.nav-links a,
+.contact-details a,
+.hero-socials a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 29 — Prevent hover-only motion from affecting touch interaction. */
+@media (hover: none) {
+  .project-card:hover,
+  .skill-card:hover,
+  .journey-card:hover {
+    transform: none;
+  }
+  .project-tags span:hover {
+    transform: none;
+  }
+}
+
+/* 30 — Compact screens: preserve readability and avoid oversized motion. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 76px; }
+  .section[id] { scroll-margin-top: 76px; }
+  .project-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .skill-card:hover,
+  .journey-card:hover {
+    transform: translateY(-2px);
+  }
+  .section-heading.section-reveal::after,
+  .about-content h2.section-reveal::after {
+    width: min(120px, 42%);
+  }
+}
+
+/* 31 — Very small screens: reduce ornamental title glow, retain clarity. */
+@media (max-width: 420px) {
+  .loader-mark { font-size: 62px; }
+  .section-heading span,
+  .about-content h2 span {
+    text-shadow: none;
+  }
+}
+
+/* 32 — Larger screens: keep content transitions refined, not exaggerated. */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .section-reveal {
+    transition-duration: 760ms;
+  }
+}
+
+/* 33 — Avoid layout/paint work for off-screen decorative card content. */
+@media (min-width: 761px) {
+  .skill-card,
+  .journey-card {
+    contain: layout style;
+  }
+}
+
+/* 34 — Accessible reduced-motion mode across the complete motion suite. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .neural-artwork { animation: none !important; }
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* 35 — Final rendering safeguards; no overlays added to the neural artwork. */
+button,
+a {
+  text-decoration-thickness: from-font;
+}
+@media (forced-colors: active) {
+  :where(a, button, input, textarea):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
